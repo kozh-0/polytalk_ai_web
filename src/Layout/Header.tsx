@@ -1,7 +1,7 @@
 // components/Header.jsx
 "use client";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/config";
 import { useState } from "react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useTranslations } from "next-intl";
@@ -14,10 +14,25 @@ export default function Header() {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const closeMenu = () => setIsMenuOpen(false);
 
-  const links: { name: string; href: string }[] = [
-    // { name: "Главная", href: "/" },
-    // { name: "Преимущества", href: "#advantages" },
-    // { name: "Контакты", href: "#contacts" },
+  const links: { name: React.ReactNode; href: string }[] = [
+    {
+      name: (
+        <span className="flex items-center gap-1">
+          {t("tutors")}
+          <AppleEmoji name="person" size={24} />
+        </span>
+      ),
+      href: "/tutors",
+    },
+    {
+      name: (
+        <span className="flex items-center gap-1">
+          IELTS
+          <AppleEmoji name="gb" size={24} />
+        </span>
+      ),
+      href: "/ielts",
+    },
   ];
 
   return (
@@ -50,20 +65,22 @@ export default function Header() {
               >
                 {t("start")} <AppleEmoji name="sparkles" size={24} />
               </a>
+
+              <div className="ml-5 hidden items-center gap-5 sm:flex">
+                {links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-gray-600 hover:text-black transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
             </div>
 
             {/* Десктопное меню */}
             <div className="hidden sm:flex items-center gap-8">
-              {links.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="text-gray-600 hover:text-black transition-colors duration-200"
-                >
-                  {link.name}
-                </Link>
-              ))}
-
               <LanguageSwitcher />
             </div>
 
@@ -113,20 +130,20 @@ const BurgerMenu = ({
 }: {
   isMenuOpen: boolean;
   closeMenu: () => void;
-  links: { name: string; href: string }[];
+  links: { name: React.ReactNode; href: string }[];
 }) => {
   return (
     <>
       {/* Мобильное меню */}
       <div
-        className={`fixed top-18.25 left-0 right-0 bg-blue-100/95 backdrop-blur-md z-40 transition-transform duration-300 ${
+        className={`fixed sm:hidden top-18.25 left-0 right-0 bg-blue-100/95 backdrop-blur-md z-40 transition-transform duration-300 ${
           isMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="flex flex-col items-center gap-6 py-8 px-6">
           {links.map((link) => (
             <Link
-              key={link.name}
+              key={link.href}
               href={link.href}
               onClick={closeMenu}
               className="text-gray-600 hover:text-black transition-colors duration-200 text-lg"

@@ -53,7 +53,9 @@ export default async function Landing() {
             <span className="text-xl animate-pulse">→</span>
           </a>
           <p className="text-xs mt-2">
-            <AppleEmoji name="fire" size={14} /> {t("hero.users")}
+            <span className="bg-amber-200 p-2 rounded">
+              <AppleEmoji name="fire" size={14} /> {t("hero.users")}
+            </span>
           </p>
         </div>
 

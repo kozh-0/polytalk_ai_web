@@ -8,6 +8,7 @@ interface AppleEmojiProps {
 }
 
 const emojiList = {
+  person: "1f464",
   thinking: "1f914",
   fire: "1f525",
   check: "2705",
